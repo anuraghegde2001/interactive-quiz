@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">QuizMaster</div>
+            <div class="nav-menu">
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('create-quiz')">Create Quiz</a>
+                <a href="#" onclick="showSection('take-quiz')">Take Quiz</a>
+                <a href="#" onclick="showLoginModal()">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Welcome to QuizMaster</h1>
+                <p>Create engaging quizzes with multimedia content and advanced features</p>
+                <button class="btn-primary" onclick="showSection('create-quiz')">Create Quiz</button>
+            </div>
+        </section>
+
+        <!-- Create Quiz Section -->
+        <section id="create-quiz" class="section">
+            <div class="container">
+                <h2>Create New Quiz</h2>
+                <form id="quiz-form" class="quiz-form">
+                    <div class="form-group">
+                        <label for="quiz-title">Quiz Title:</label>
+                        <input type="text" id="quiz-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quiz-description">Description:</label>
+                        <textarea id="quiz-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="quiz-time-limit">Time Limit (minutes):</label>
+                        <input type="number" id="quiz-time-limit" min="0" value="10">
+                    </div>
+                    <button type="button" onclick="createQuiz()" class="btn-primary">Create Quiz</button>
+                </form>
+
+                <div id="questions-container" class="questions-container" style="display:none;">
+                    <h3>Add Questions</h3>
+                    <div id="questions-list"></div>
+                    <button type="button" onclick="addQuestion()" class="btn-secondary">Add Question</button>
+                    <button type="button" onclick="saveQuiz()" class="btn-primary">Save Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Take Quiz Section -->
+        <section id="take-quiz" class="section">
+            <div class="container">
+                <div id="quiz-selection">
+                    <h2>Available Quizzes</h2>
+                    <div id="quiz-list"></div>
+                </div>
+
+                <div id="quiz-interface" style="display:none;">
+                    <div class="quiz-header">
+                        <div class="quiz-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <span class="question-counter">Question 1 of 5</span>
+                        </div>
+                        <div class="timer">
+                            <i class="fas fa-clock"></i>
+                            <span id="time-remaining">30</span>s
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <h3 id="current-question">Question will appear here</h3>
+                        <div id="question-image"></div>
+                        <div id="options-container"></div>
+                        <div id="hint-container" style="display:none;">
+                            <div class="hint">
+                                <i class="fas fa-lightbulb"></i>
+                                <span id="hint-text"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-controls">
+                        <button id="hint-btn" onclick="showHint()" class="btn-hint">
+                            <i class="fas fa-lightbulb"></i> Hint
+                        </button>
+                        <button id="next-btn" onclick="nextQuestion()" class="btn-primary" disabled>Next</button>
+                    </div>
+                </div>
+
+                <div id="quiz-results" style="display:none;">
+                    <div class="results-container">
+                        <h2>Quiz Complete!</h2>
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <span id="score-percentage">0%</span>
+                            </div>
+                            <div class="score-details">
+                                <p>Your Score: <span id="final-score">0</span> out of <span id="total-questions">0</span></p>
+                                <p>Time Taken: <span id="time-taken">0</span> minutes</p>
+                            </div>
+                        </div>
+                        <div id="explanations-container"></div>
+                        <button onclick="retakeQuiz()" class="btn-primary">Retake Quiz</button>
+                        <button onclick="showSection('take-quiz')" class="btn-secondary">Back to Quizzes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
